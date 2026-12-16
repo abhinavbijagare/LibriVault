@@ -1,0 +1,139 @@
+.book-description {
+  color: #777586;
+  display: -webkit-box;
+  font-size: 10px;
+  line-height: 1.55;
+  margin: 9px 0 0;
+  min-height: 46px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.book-detail-description {
+  color: #777586;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 12px 0 18px;
+}
+
+.cover-unavailable {
+  color: #777586;
+  font-size: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.hero-art .hero-book {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 3px 8px 8px 3px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.hero-art .hero-book:disabled {
+  cursor: wait;
+}
+
+.hero-art .hero-book:hover,
+.hero-art .hero-book:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+
+.hero-art .hero-book:hover img,
+.hero-art .hero-book:focus-visible img {
+  animation-play-state: paused;
+}
+
+.hero-art .hero-book img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-art .hero-book::before {
+  z-index: 2;
+  width: 10px;
+  pointer-events: none;
+}
+
+.hero-art .hero-book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(255, 255, 255, .18), transparent 28%, transparent 76%, rgba(0, 0, 0, .12));
+}
+
+.hero-art .hero-book-back img {
+  animation: heroCoverFloat 5.8s ease-in-out infinite;
+}
+
+.hero-art .hero-book-middle img {
+  animation: heroCoverFloat 5.4s ease-in-out -1.6s infinite;
+}
+
+.hero-art .hero-book-front img {
+  animation: heroCoverFloat 5.8s ease-in-out -2.8s infinite;
+}
+
+.hero-art.hero-books-changing .hero-book img {
+  animation: heroCoverReveal .8s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero-art.hero-books-changing .hero-book-middle img {
+  animation-delay: .1s;
+}
+
+.hero-art.hero-books-changing .hero-book-front img {
+  animation-delay: .2s;
+}
+
+.hero-art .hero-spark-one,
+.hero-art .hero-spark-two,
+.hero-art .hero-spark-three {
+  animation: heroSpark 2.6s ease-in-out infinite;
+}
+
+.hero-art .hero-spark-two {
+  animation-delay: -1s;
+}
+
+.hero-art .hero-spark-three {
+  animation-delay: -.5s;
+}
+
+@keyframes heroCoverFloat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035) translateY(-3px); }
+}
+
+@keyframes heroSpark {
+  0%, 100% { opacity: .65; transform: scale(.82) rotate(-12deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(10deg); }
+}
+
+@keyframes heroCoverReveal {
+  from { opacity: .35; filter: blur(7px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .hero-book,
+  .hero-art .hero-spark-one,
+  .hero-art .hero-spark-two,
+  .hero-art .hero-spark-three,
+  .hero-art .hero-book img {
+    animation: none;
+  }
+}

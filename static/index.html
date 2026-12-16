@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17172b">
+  <meta name="description" content="Discover your next favourite read at LibriVault. Explore a live catalogue of books, build your reading shelf, and order online.">
+  <title>LibriVault — Find your next favourite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/catalog.css">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    A world of stories, one shelf away <span class="announcement-divider">✦</span> Discover something unexpected today
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="LibriVault home">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7.8c4.2-1.8 7.8-1.1 11 1.5v17c-3.2-2.6-6.8-3.3-11-1.5z"/><path d="M27 7.8c-4.2-1.8-7.8-1.1-11 1.5v17c3.2-2.6 6.8-3.3 11-1.5z"/><path d="M16 9.3v17"/></svg></span>
+      <span class="brand-name">Libri<span>Vault</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a>
+      <a href="#genres">Genres</a>
+      <button class="nav-link" id="ordersNav" type="button">My orders</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button account-trigger" id="accountTrigger" aria-label="Account" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.4 3.2-5.2 7-5.2s6.2 1.8 7 5.2"/></svg><span class="account-label" id="accountLabel">Sign in</span></button>
+      <button class="cart-trigger" id="cartTrigger" aria-label="Open shopping cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Bag</span><span class="cart-count" id="cartCount">0</span></button>
+      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu"><a href="#discover">Discover</a><a href="#genres">Genres</a><button id="mobileOrders">My orders</button></div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-noise"></div>
+      <div class="hero-copy">
+        <div class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Find a little<br><em>more wonder.</em></h1>
+        <p class="hero-description">Stories worth getting lost in. Ideas that stay with you. Your next favourite book is waiting to be found.</p>
+        <div class="hero-cta-row"><a class="button button-lime" href="#discover">Explore the vault <span class="button-arrow">↗</span></a><span class="hero-note"><span class="sparkle">✳</span> A catalogue full of possibility</span></div>
+        <div class="hero-stats"><div><strong id="catalogStat">—</strong><span>titles to explore</span></div><div class="stat-divider"></div><div><strong>∞</strong><span>worlds to discover</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Featured books with original cover art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-sticker sticker-top">READ<br>WIDELY <span>✳</span></div>
+        <button class="hero-book hero-book-back" type="button" aria-label="Featured book loading" disabled><img src="https://covers.openlibrary.org/b/id/15155833-L.jpg" alt="" fetchpriority="low"></button>
+        <button class="hero-book hero-book-middle" type="button" aria-label="Featured book loading" disabled><img src="https://covers.openlibrary.org/b/id/12646537-L.jpg" alt="" fetchpriority="low"></button>
+        <button class="hero-book hero-book-front" type="button" aria-label="Featured book loading" disabled><img src="https://covers.openlibrary.org/b/id/12539702-L.jpg" alt="" fetchpriority="high"></button>
+        <div class="hero-spark hero-spark-one">✳</div><div class="hero-spark hero-spark-two">✦</div><div class="hero-spark hero-spark-three">✧</div>
+        <div class="hero-sticker sticker-bottom">GOOD BOOKS.<br>GOOD ENERGY.</div>
+      </div>
+      <div class="hero-bottom-line"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / THE DISCOVERY</span></div>
+    </section>
+
+    <section class="ticker-section" aria-label="LibriVault values"><div class="ticker-track"><span>READ MORE</span><b>✳</b><span>STAY CURIOUS</span><b>✳</b><span>TURN THE PAGE</span><b>✳</b><span>FIND YOUR STORY</span><b>✳</b><span>READ MORE</span><b>✳</b><span>STAY CURIOUS</span><b>✳</b><span>TURN THE PAGE</span><b>✳</b><span>FIND YOUR STORY</span><b>✳</b></div></section>
+
+    <section class="discover-section section-wrap" id="discover">
+      <div class="section-heading-row">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE LIBRARY IS OPEN</div><h2>Find your <em>next read.</em></h2><p class="section-subtitle">A living catalogue of real books. Curated by curiosity, powered by Open Library.</p></div>
+        <div class="catalog-source"><span class="source-pulse"></span><span>Live book catalogue</span></div>
+      </div>
+      <div class="genre-section" id="genres">
+        <div class="genre-label">EXPLORE BY MOOD</div>
+        <div class="genre-chips" id="genreChips">
+          <button class="genre-chip active" data-genre="">All books <span>✳</span></button>
+          <button class="genre-chip" data-genre="fiction">Fiction</button>
+          <button class="genre-chip" data-genre="fantasy">Fantasy</button>
+          <button class="genre-chip" data-genre="science-fiction">Sci-fi</button>
+          <button class="genre-chip" data-genre="mystery">Mystery</button>
+          <button class="genre-chip" data-genre="romance">Romance</button>
+          <button class="genre-chip" data-genre="history">History</button>
+          <button class="genre-chip" data-genre="biography">Biography</button>
+          <button class="genre-chip" data-genre="philosophy">Philosophy</button>
+          <button class="genre-chip" data-genre="horror">Horror</button>
+          <button class="genre-chip" data-genre="poetry">Poetry</button>
+          <button class="genre-chip" data-genre="children">Children</button>
+        </div>
+      </div>
+      <div class="catalog-toolbar">
+        <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Search by title, author or keyword..." autocomplete="off"><kbd>↵</kbd></label>
+        <div class="toolbar-right"><span class="results-label" id="resultsLabel">Loading the shelves…</span><label class="sort-select-wrap"><span>Sort:</span><select id="sortSelect" aria-label="Sort books"><option value="relevance">Featured</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></label></div>
+      </div>
+      <div class="catalog-notice" id="catalogNotice" hidden></div>
+      <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+      <div class="catalog-loading" id="catalogLoading" hidden><span class="loader"></span><span>Turning a few pages…</span></div>
+      <div class="load-more-wrap"><button class="button button-outline" id="loadMoreButton" hidden>Load more books <span>↓</span></button></div>
+      <div class="catalog-footnote">Book information and cover images are supplied by <a href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a>. Availability, store prices and inventory are managed by LibriVault.</div>
+    </section>
+
+    <section class="manifesto-section">
+      <div class="manifesto-decoration">✳</div>
+      <div class="manifesto-content"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> A NOTE FROM THE VAULT</div><h2>Somewhere between<br>the first page and the last,<br><em>you find a little more you.</em></h2><p>Make room for new perspectives, old favourites, and the books you didn't know you needed.</p><a href="#discover" class="manifesto-link">Find your next chapter <span>↗</span></a></div>
+      <div class="manifesto-side-note">COLLECT MOMENTS.<br>NOT JUST BOOKS.</div>
+    </section>
+
+    <section class="promise-section section-wrap">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE LIBRIVAULT DIFFERENCE</div>
+      <div class="promise-grid"><article><span class="promise-icon">✳</span><h3>Real stories, real details.</h3><p>Discover genuine bibliographic records and cover artwork from Open Library, not made-up catalogue entries.</p></article><article><span class="promise-icon">↗</span><h3>Your shelf, your way.</h3><p>Save a cart, choose your next read, and keep your order history together in one place.</p></article><article><span class="promise-icon">♡</span><h3>Made for the curious.</h3><p>Move from one genre to another, follow a new author, and let your next favourite find you.</p></article></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="#top"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M5 7.8c4.2-1.8 7.8-1.1 11 1.5v17c-3.2-2.6-6.8-3.3-11-1.5z"/><path d="M27 7.8c-4.2-1.8-7.8-1.1-11 1.5v17c3.2-2.6 6.8-3.3 11-1.5z"/><path d="M16 9.3v17"/></svg></span><span class="brand-name">Libri<span>Vault</span></span></a><p>For every page you haven't turned yet.</p><a href="#discover" class="footer-explore">Explore the vault ↗</a></div><div class="footer-bottom"><span>© <span id="currentYear"></span> LibriVault. Made for the love of reading.</span><span>BOOK DATA & COVERS BY <a href="https://openlibrary.org/" target="_blank" rel="noreferrer">OPEN LIBRARY</a></span></div></footer>
+
+  <!-- Account modal -->
+  <div class="modal-backdrop" id="authModal" hidden><section class="auth-modal modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="modal-close" data-close="authModal" aria-label="Close">×</button><div class="modal-kicker">WELCOME TO THE VAULT</div><h2 id="authTitle">Your next chapter<br><em>starts here.</em></h2><div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Sign in</button><button class="auth-tab" data-auth-mode="register">Create account</button></div><form id="authForm"><label class="form-field" id="authNameField" hidden><span>Your name</span><input name="full_name" type="text" placeholder="How should we call you?" minlength="2" maxlength="120"></label><label class="form-field"><span>Email address</span><input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label><label class="form-field"><span>Password</span><input name="password" type="password" placeholder="At least 8 characters" minlength="8" required autocomplete="current-password"></label><button class="button button-dark button-full" id="authSubmit" type="submit">Sign in to LibriVault <span>↗</span></button><p class="form-message" id="authMessage" role="status"></p></form><p class="modal-legal">Your account keeps your cart and orders in sync.</p></section></div>
+
+  <!-- Cart drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div><aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true"><div class="drawer-header"><div><div class="modal-kicker">YOUR READING LIST</div><h2>Your bag <span id="drawerItemCount">(0)</span></h2></div><button class="modal-close" id="closeCart" aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"><div class="cart-empty"><span>✳</span><h3>Your next read belongs here.</h3><p>Explore the catalogue and add a book to your bag.</p><button class="button button-outline" id="continueShopping">Discover books ↗</button></div></div><div class="cart-summary" id="cartSummary" hidden><div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><p>Subtotal only. Configure your real delivery fees and applicable taxes before launch.</p><button class="button button-lime button-full" id="checkoutButton">Continue to checkout <span>↗</span></button><button class="text-button" id="keepBrowsing">Keep browsing</button></div></aside>
+
+  <!-- Checkout modal -->
+  <div class="modal-backdrop" id="checkoutModal" hidden><section class="checkout-modal modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><button class="modal-close" data-close="checkoutModal" aria-label="Close">×</button><div class="modal-kicker">ALMOST YOURS</div><h2 id="checkoutTitle">Where should we<br><em>send your stories?</em></h2><form id="checkoutForm"><div class="checkout-fields"><label class="form-field"><span>Full name</span><input name="full_name" required maxlength="120" autocomplete="name"></label><label class="form-field"><span>Email</span><input name="email" type="email" required maxlength="190" autocomplete="email"></label><label class="form-field"><span>Phone</span><input name="phone" type="tel" required minlength="8" maxlength="20" autocomplete="tel"></label><label class="form-field"><span>PIN / postal code</span><input name="postal_code" required minlength="4" maxlength="12" autocomplete="postal-code"></label><label class="form-field field-wide"><span>Address</span><textarea name="address" required minlength="8" maxlength="500" rows="2" autocomplete="street-address" placeholder="House / flat, street, area"></textarea></label><label class="form-field"><span>City</span><input name="city" required maxlength="100" autocomplete="address-level2"></label><label class="form-field"><span>State</span><input name="state" required maxlength="100" autocomplete="address-level1"></label></div><div class="checkout-total-row"><span>Order total</span><strong id="checkoutTotal">₹0</strong></div><div class="checkout-methods" id="checkoutMethods"><button class="button button-lime button-full" type="button" id="payOnlineButton">Pay securely online <span>↗</span></button><button class="button button-outline button-full" type="button" id="codButton" hidden>Cash on Delivery</button></div><p class="form-message" id="checkoutMessage" role="status"></p><p class="checkout-security">Secure checkout. Configure delivery charges, taxes and store policies before taking live orders.</p></form></section></div>
+
+  <!-- Book detail modal -->
+  <div class="modal-backdrop" id="bookModal" hidden><section class="book-modal modal-card" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle"><button class="modal-close" data-close="bookModal" aria-label="Close">×</button><div id="bookModalContent"></div></section></div>
+
+  <!-- Orders modal -->
+  <div class="modal-backdrop" id="ordersModal" hidden><section class="orders-modal modal-card" role="dialog" aria-modal="true" aria-labelledby="ordersTitle"><button class="modal-close" data-close="ordersModal" aria-label="Close">×</button><div class="modal-kicker">YOUR LIBRARY TRAIL</div><h2 id="ordersTitle">Your <em>orders.</em></h2><div id="ordersContent" class="orders-content"></div></section></div>
+
+  <!-- Admin modal -->
+  <div class="modal-backdrop" id="adminModal" hidden><section class="admin-modal modal-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><button class="modal-close" data-close="adminModal" aria-label="Close">×</button><div class="modal-kicker">STORE MANAGEMENT</div><h2 id="adminTitle">Manage the <em>vault.</em></h2><p class="admin-intro">Set real store prices and stock quantities. These are merchant-managed values, not Open Library metadata.</p><label class="search-box admin-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="adminSearch" type="search" placeholder="Find a book in your catalogue..."></label><div id="adminCatalog" class="admin-catalog"></div></section></div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
